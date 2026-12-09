@@ -58,7 +58,8 @@ rm -rf "$IPK"
 APK="$(mktemp -d)"; cp -a "$BASE/." "$APK/"
 mkdir -p "$APK/lib/apk/packages"
 find "$APK" -type f,l -printf '/%P\n' | sort > "$APK/lib/apk/packages/luci-app-zapret2.list"
-apk mkpkg \
+# fakeroot: keep files root-owned (see build-zapret2.sh)
+fakeroot apk mkpkg \
     --info "name:luci-app-zapret2" \
     --info "version:$PKG_VERSION" \
     --info "description:LuCI support for zapret2" \

@@ -125,7 +125,9 @@ EOF
         [ -z "$cf" ] && continue
         [ -f "$APK$cf" ] && sha256sum "$APK$cf" | sed "s,$APK/,,"
     done > "$APK/lib/apk/packages/zapret2.conffiles_static"
-    apk mkpkg \
+    # fakeroot: otherwise files get the CI runner's uid/gid (shows up as nobody:nogroup
+    # on the router) and procd's rc.init refuses non-root-owned init scripts
+    fakeroot apk mkpkg \
         --info "name:zapret2" \
         --info "version:$PKG_VERSION" \
         --info "description:zapret2 (nfqws2) DPI bypass" \
