@@ -77,12 +77,30 @@ return baseclass.extend({
         expect: { '': {} }
     }),
 
-    callInitAction: rpc.declare({
+    // OpenWrt snapshot LuCI: 'luci.setInitAction' is unreliable/missing,
+    // so use procd's 'rc.init' first and fall back to the legacy method.
+    callRcInit: rpc.declare({
+        object: 'rc',
+        method: 'init',
+        params: [ 'name', 'action' ],
+        expect: { '': {} }
+    }),
+
+    callLuciInitAction: rpc.declare({
         object: 'luci',
         method: 'setInitAction',
         params: [ 'name', 'action' ],
         expect: { result: false }
     }),
+
+    callInitAction: function(name, action) {
+        return this.callRcInit(name, action).then(() => {
+            return true;
+        }).catch(e => {
+            console.log('rc.init failed (' + e + '), trying luci.setInitAction');
+            return this.callLuciInitAction(name, action);
+        });
+    },
 
     getSvcInfo: function(svc_name = null) {
         let name = (svc_name) ? svc_name : this.appName;

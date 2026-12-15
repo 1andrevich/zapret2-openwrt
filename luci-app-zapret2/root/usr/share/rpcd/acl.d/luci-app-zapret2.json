@@ -34,7 +34,11 @@
 				"/opt/zapret2/init.d/openwrt/custom.d/*": [ "write" ],
 				"/etc/crontabs/root": [ "write" ]
 			},
-			"uci": [ "zapret2" ]
+			"uci": [ "zapret2" ],
+			"ubus": {
+				"rc": [ "init" ],
+				"luci": [ "setInitAction" ]
+			}
 		}
 	}
 }
