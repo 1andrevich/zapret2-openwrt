@@ -8,9 +8,9 @@ Zapret — это не VPN! Zapret — это утилита для обхода
 
 ### 📶 OpenWrt 25.12+ (APK)
 ```sh
-wget -O /etc/apk/keys/zapret2-1andrevich.pub https://github.com/1andrevich/zapret2-openwrt/releases/latest/download/zapret2-1andrevich.pub
-wget -O /tmp/zapret2.apk "https://github.com/1andrevich/zapret2-openwrt/releases/latest/download/zapret2_$(. /etc/os-release; echo "$OPENWRT_ARCH").apk"
-wget -O /tmp/luci-app-zapret2.apk https://github.com/1andrevich/zapret2-openwrt/releases/latest/download/luci-app-zapret2.apk
+curl -Lo /etc/apk/keys/zapret2-1andrevich.pub https://github.com/1andrevich/zapret2-openwrt/releases/latest/download/zapret2-1andrevich.pub
+curl -Lo /tmp/zapret2.apk "https://github.com/1andrevich/zapret2-openwrt/releases/latest/download/zapret2_$(. /etc/os-release; echo "$OPENWRT_ARCH").apk"
+curl -Lo /tmp/luci-app-zapret2.apk https://github.com/1andrevich/zapret2-openwrt/releases/latest/download/luci-app-zapret2.apk
 apk add /tmp/zapret2.apk /tmp/luci-app-zapret2.apk
 ```
 
