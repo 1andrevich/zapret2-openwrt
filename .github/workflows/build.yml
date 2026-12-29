@@ -5,6 +5,10 @@ on:
     branches: [zap1]
     paths:
       - zapret2/Makefile
+      - zapret2/patches/**
+      - .github/build-zapret2.sh
+      - .github/build-armv5.sh
+      - .github/workflows/build.yml
   workflow_dispatch:
 
 jobs:
@@ -33,7 +37,9 @@ jobs:
           - bin_subdir: linux-arm64
             openwrt_arches: aarch64_cortex-a53 aarch64_cortex-a72 aarch64_cortex-a76 aarch64_generic
           - bin_subdir: linux-arm
-            openwrt_arches: arm_cortex-a5 arm_cortex-a5_vfpv4 arm_cortex-a7 arm_cortex-a7_neon-vfpv4 arm_cortex-a7_vfpv4 arm_cortex-a8 arm_cortex-a8_vfpv3 arm_cortex-a9 arm_cortex-a9_neon arm_cortex-a9_vfpv3-d16 arm_cortex-a15_neon-vfpv4 arm_arm1176jzf-s_vfp arm_arm926ej-s arm_fa526 arm_mpcore arm_xscale
+            openwrt_arches: arm_cortex-a5 arm_cortex-a5_vfpv4 arm_cortex-a7 arm_cortex-a7_neon-vfpv4 arm_cortex-a7_vfpv4 arm_cortex-a8 arm_cortex-a8_vfpv3 arm_cortex-a9 arm_cortex-a9_neon arm_cortex-a9_vfpv3-d16 arm_cortex-a15_neon-vfpv4 arm_arm1176jzf-s_vfp arm_fa526 arm_mpcore
+          - bin_subdir: linux-armv5
+            openwrt_arches: arm_arm926ej-s arm_xscale
           - bin_subdir: linux-mips
             openwrt_arches: mips_24kc mips_4kec mips_mips32
           - bin_subdir: linux-mipsel
@@ -77,6 +83,19 @@ jobs:
           wget -q "https://github.com/bol-van/zapret2/releases/download/${TAG}/zapret2-${TAG}-openwrt-embedded.tar.gz" -O emb.tar.gz
           mkdir -p emb
           tar xzf emb.tar.gz -C emb --strip-components=1
+
+      - name: Install ARMv5 cross compiler
+        if: matrix.bin_subdir == 'linux-armv5'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y gcc-arm-linux-gnueabi libcap-dev pkg-config
+
+      - name: Build ARMv5TE binaries for XScale
+        if: matrix.bin_subdir == 'linux-armv5'
+        run: |
+          bash .github/build-armv5.sh \
+            "${{ needs.meta.outputs.version }}" \
+            "$PWD/emb/binaries/linux-armv5"
 
       - name: Setup APK signing key
         # Optional: add SIGN_PRIVATE_KEY to repo secrets to sign APKs. It must be an

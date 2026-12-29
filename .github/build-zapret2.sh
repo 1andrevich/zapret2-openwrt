@@ -54,6 +54,7 @@ stage_base() {
     done
     install -Dm755 "$EMB/blockcheck2.sh" "$D/$ZD/blockcheck2.sh"
     mkdir -p "$D/$ZD/init.d"; cp -a "$EMB/init.d/." "$D/$ZD/init.d/"
+    patch -d "$D/$ZD" -p1 --forward --batch < "$PKGSRC/patches/0001-Add-support-log-file-for-each-daemons.patch"
     install -Dm755 "$EMB/init.d/openwrt/90-zapret2" "$D/etc/hotplug.d/iface/90-zapret2"
     mkdir -p "$D/$ZD/tmp"
     # --- repo glue (the Makefile's "./" references) ---
